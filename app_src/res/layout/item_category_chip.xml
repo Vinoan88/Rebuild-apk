@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="4.0dip" android:paddingEnd="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/categoryContainer" android:background="@drawable/bg_glass_pill" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="38.0dip" android:paddingStart="14.0dip" android:paddingEnd="12.0dip">
+        <TextView android:textSize="12.5sp" android:textStyle="bold" android:textColor="@color/md_theme_dark_text_primary" android:id="@id/tvCategoryName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Semua" />
+        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/md_theme_dark_secondary" android:id="@id/tvCategoryCount" android:background="@drawable/bg_logo_pedestal" android:paddingTop="1.0dip" android:paddingBottom="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="790" android:paddingStart="6.0dip" android:paddingEnd="6.0dip" android:layout_marginStart="6.0dip" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="18.0dip" />
+    <solid android:color="@color/frost_glass_popup_bg" />
+    <stroke android:width="1.1999817dip" android:color="@color/outline_grey" />
+</shape>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/categoryContainer" android:background="@drawable/bg_category_rail_item" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="42.0dip" android:paddingStart="12.0dip" android:paddingEnd="10.0dip">
+        <View android:id="@id/activeIndicator" android:background="@color/md_theme_dark_secondary" android:visibility="invisible" android:layout_width="3.0dip" android:layout_height="18.0dip" android:layout_marginEnd="10.0dip" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/md_theme_dark_text_primary" android:ellipsize="end" android:id="@id/tvCategoryName" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="INDONESIA" android:maxLines="1" android:layout_weight="1.0" />
+        <TextView android:textSize="10.5sp" android:textStyle="bold" android:textColor="@color/md_theme_dark_secondary" android:id="@id/tvCategoryCount" android:background="@drawable/bg_logo_pedestal" android:paddingTop="2.0dip" android:paddingBottom="2.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="84" android:paddingStart="7.0dip" android:paddingEnd="7.0dip" android:layout_marginStart="6.0dip" />
+    </LinearLayout>
+</FrameLayout>
