@@ -1,0 +1,76 @@
+name: Decompile, Retheme & Rebuild APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'input.apk'
+      - 'app_src/**'
+      - '.github/workflows/retheme-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Download Apktool
+        run: |
+          wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
+
+      - name: Decompile & simpan app_src ke repo (sekali di awal)
+        run: |
+          if [ ! -d "app_src" ] && [ -f "input.apk" ]; then
+            java -jar apktool.jar d input.apk -o app_src
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app_src
+            git commit -m "chore: decompile input.apk into app_src"
+            git push
+          fi
+
+      - name: Rebuild APK
+        run: |
+          java -jar apktool.jar b app_src -o unsigned.apk
+
+      - name: Zipalign & Sign APK
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v -p 4 unsigned.apk aligned.apk
+
+          if [ ! -f "retheme.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore retheme.keystore \
+              -storepass android \
+              -alias rethemekey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=RethemeBuild,O=Dev,C=ID"
+          fi
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks retheme.keystore \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias rethemekey \
+            --out app-rethemed-signed.apk \
+            aligned.apk
+
+      - name: Upload APK hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-rethemed-signed
+          path: app-rethemed-signed.apk
